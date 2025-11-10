@@ -1,0 +1,73 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+struct Question {
+    string question;
+    string options[4];
+    char correctAnswer;
+};
+
+int main() {
+    string username = "student", password = "1234";
+    string inputUser, inputPass;
+    int score = 0;
+    char answer;
+
+    cout << "==============================\n";
+    cout << "   ONLINE EXAMINATION SYSTEM  \n";
+    cout << "==============================\n\n";
+
+    cout << "Login to continue\n";
+    cout << "Username: ";
+    cin >> inputUser;
+    cout << "Password: ";
+    cin >> inputPass;
+
+    if (inputUser != username || inputPass != password) {
+        cout << "\nInvalid credentials! Exiting...\n";
+        return 0;
+    }
+
+    cout << "\nLogin successful!\n";
+    cout << "------------------------------\n";
+    cout << "Start Exam\n\n";
+
+    vector<Question> questions = {
+        {"1. What is the capital of France?",
+         {"A. Berlin", "B. Madrid", "C. Paris", "D. Rome"}, 'C'},
+        {"2. Which data type is used to store characters in C++?",
+         {"A. char", "B. int", "C. float", "D. string"}, 'A'},
+        {"3. Who developed C++?",
+         {"A. Bjarne Stroustrup", "B. Dennis Ritchie", "C. James Gosling", "D. Guido van Rossum"}, 'A'},
+        {"4. Which symbol is used for comments in C++?",
+         {"A. //", "B. #", "C. /* */", "D. Both A and C"}, 'D'},
+        {"5. What is the size of an int in C++ (typically)?",
+         {"A. 2 bytes", "B. 4 bytes", "C. 8 bytes", "D. 16 bytes"}, 'B'}
+    };
+
+    for (auto &q : questions) {
+        cout << q.question << endl;
+        for (int i = 0; i < 4; i++) cout << q.options[i] << endl;
+        cout << "Your answer (A/B/C/D): ";
+        cin >> answer;
+        answer = toupper(answer);
+        if (answer == q.correctAnswer) {
+            cout << "✅ Correct!\n\n";
+            score++;
+        } else {
+            cout << "❌ Wrong! Correct answer: " << q.correctAnswer << "\n\n";
+        }
+    }
+
+    cout << "------------------------------\n";
+    cout << "Exam Completed!\n";
+    cout << "Your Score: " << score << "/" << questions.size() << endl;
+    if (score >= 4) cout << "Result: Excellent! 🎉\n";
+    else if (score >= 2) cout << "Result: Good. 👍\n";
+    else cout << "Result: Needs Improvement. 😕\n";
+    cout << "------------------------------\n";
+    cout << "Thank you for taking the exam!\n";
+    return 0;
+}
